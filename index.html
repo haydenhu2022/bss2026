@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>BSS 2026 英式夏令营 · 家长知识库</title>
+<style>
+:root {
+  --primary: #1a3a5c;
+  --accent: #d4a017;
+  --bg: #f5f7fa;
+  --card-bg: #ffffff;
+  --border: #e0e4ea;
+  --text: #2c3e50;
+  --text-light: #6b7c93;
+  --highlight: #fff3cd;
+  --category-bg: #eef2f7;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  padding: 0;
+}
+header {
+  background: linear-gradient(135deg, var(--primary), #2c5282);
+  color: white;
+  padding: 28px 24px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+header h1 { font-size: 22px; margin-bottom: 4px; }
+header .subtitle { font-size: 13px; opacity: 0.85; }
+.search-bar {
+  margin-top: 14px;
+  position: relative;
+  max-width: 900px;
+}
+.search-bar input {
+  width: 100%;
+  padding: 12px 16px 12px 44px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.search-bar .icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: var(--text-light);
+}
+#result-count {
+  font-size: 13px;
+  color: var(--text-light);
+  margin-top: 8px;
+  padding-left: 4px;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+.category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.category-nav button {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: white;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.category-nav button:hover { border-color: var(--primary); color: var(--primary); }
+.category-nav button.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+.category-nav button[data-cat="photo"] {
+  border: 2px solid #6b46c1;
+  color: #6b46c1;
+  font-weight: 700;
+}
+.category-nav button[data-cat="photo"]:hover {
+  background: #f3e8ff;
+  border-color: #6b46c1;
+  color: #6b46c1;
+}
+.category-nav button[data-cat="photo"].active {
+  background: #6b46c1;
+  border-color: #6b46c1;
+  color: white;
+}
+.qa-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.qa-item:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+.qa-item.hidden { display: none; }
+.qa-header {
+  padding: 14px 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  user-select: none;
+}
+.qa-header .tag {
+  flex-shrink: 0;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--category-bg);
+  color: var(--primary);
+  font-weight: 600;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+.qa-header .question {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  flex: 1;
+}
+.qa-header .arrow {
+  flex-shrink: 0;
+  color: var(--text-light);
+  transition: transform 0.2s;
+  margin-top: 3px;
+}
+.qa-item.open .qa-header .arrow { transform: rotate(90deg); }
+.qa-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.qa-item.open .qa-body { max-height: 3000px; }
+.qa-body-inner {
+  padding: 0 18px 16px 18px;
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.8;
+}
+.qa-body-inner ul { padding-left: 20px; margin: 6px 0; }
+.qa-body-inner li { margin-bottom: 4px; }
+.qa-body-inner table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.qa-body-inner th, .qa-body-inner td {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  text-align: left;
+}
+.qa-body-inner th { background: var(--category-bg); font-weight: 600; }
+.qa-body-inner .highlight { background: var(--highlight); padding: 1px 3px; border-radius: 2px; }
+.qa-body-inner .note {
+  background: #fff8e1;
+  border-left: 3px solid var(--accent);
+  padding: 8px 12px;
+  margin: 8px 0;
+  border-radius: 0 4px 4px 0;
+  font-size: 13px;
+}
+.qa-body-inner .warning {
+  background: #ffeef0;
+  border-left: 3px solid #e74c3c;
+  padding: 8px 12px;
+  margin: 8px 0;
+  border-radius: 0 4px 4px 0;
+  font-size: 13px;
+}
+mark { background: var(--highlight); padding: 1px 2px; border-radius: 2px; }
+.footer {
+  text-align: center;
+  padding: 28px 24px;
+  font-size: 12px;
+  color: var(--text-light);
+  background: var(--card-bg);
+  border-top: 1px solid var(--border);
+}
+.footer-logo {
+  width: 64px;
+  height: auto;
+  margin-bottom: 10px;
+  opacity: 0.95;
+}
+.footer-company {
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: 4px;
+  line-height: 1.6;
+}
+.footer-company-sub {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+.footer-disclaimer {
+  font-size: 11px;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+@media (max-width: 600px) {
+  header { padding: 20px 16px 16px; }
+  header h1 { font-size: 18px; }
+  .container { padding: 16px 12px 40px; }
+  .qa-header .question { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>BSS 2026 英式夏令营 · 家长知识库</h1>
+  <div class="subtitle">埃普索姆学院马来西亚 · 适合 9-17 岁学生 · 输入关键词即可快速搜索</div>
+  <div class="search-bar">
+    <span class="icon">&#128269;</span>
+    <input type="text" id="search" placeholder="搜索关键词，如：行李、签证、零用钱、课程、医疗…" autocomplete="off">
+  </div>
+  <div id="result-count"></div>
+</header>
+
+<div class="container">
+  <div class="category-nav" id="category-nav">
+    <button data-cat="all">全部</button>
+    <button data-cat="update">营期动态</button>
+    <button class="active" data-cat="photo">营期照片</button>
+    <button data-cat="basic">基本信息</button>
+    <button data-cat="before">出发前准备</button>
+    <button data-cat="schedule">日程安排</button>
+    <button data-cat="transport">交通抵达</button>
+    <button data-cat="luggage">行李物品</button>
+    <button data-cat="course">课程活动</button>
+    <button data-cat="trip">校外参访</button>
+    <button data-cat="boarding">寄宿生活</button>
+    <button data-cat="food">餐饮</button>
+    <button data-cat="health">健康安全</button>
+    <button data-cat="device">电子设备沟通</button>
+    <button data-cat="money">零用钱</button>
+    <button data-cat="policy">政策条款</button>
+    <button data-cat="closing">闭营结营</button>
+    <button data-cat="contact">联系方式</button>
+    <button data-cat="faq">常见问题</button>
+  </div>
+
+  <div id="qa-list">
+
+<!-- ============ 基本信息 ============ -->
+<div class="qa-item" data-cat="basic" data-keywords="基本 概览 简介 营地 介绍 年龄 适合 地点 校园 地址">
+  <div class="qa-header"><span class="tag">基本信息</span><span class="question">夏令营基本概况是什么？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li><strong>全称：</strong>British Summer School (BSS) 英式夏令营 2026</li>
+      <li><strong>举办地点：</strong>马来西亚爱普森国际学校（Epsom College Malaysia）</li>
+      <li><strong>校园地址：</strong>Persiaran Kolej, 71760 Bandar Baru Enstek, Negeri Sembilan</li>
+      <li><strong>适合年龄：</strong>9 至 17 岁学生</li>
+      <li><strong>距离机场：</strong>距 KLIA2 机场约 21 公里，车程约 20 分钟</li>
+      <li><strong>营长：</strong>Mrs Emma Aris</li>
+      <li><strong>工作人员：</strong>超过 120 名（教师、寄宿团队、体育教练、医疗团队、辅导员及后勤）</li>
+      <li><strong>认证：</strong>学校荣获 COBIS（英国国际学校委员会）学生关顾与领导力 Double Beacon Status</li>
+    </ul>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="basic" data-keywords="营期 日期 discovery flagship camp 1 camp 2 天数">
+  <div class="qa-header"><span class="tag">基本信息</span><span class="question">有哪些营期可以选择？日期分别是什么？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <table>
+      <tr><th>营期</th><th>日期</th><th>天数</th><th>抵达日</th><th>结营典礼</th><th>离营日</th></tr>
+      <tr><td>Discovery Camp 1</td><td>7月18日 – 7月30日</td><td>13天</td><td>7月18日（周六）</td><td>7月29日（周三）</td><td>7月30日（周四）上午</td></tr>
+      <tr><td>Discovery Camp 2</td><td>7月31日 – 8月12日</td><td>13天</td><td>7月31日（周五）</td><td>8月11日（周二）</td><td>8月12日（周三）上午</td></tr>
+      <tr><td>Flagship Camp</td><td>7月18日 – 8月12日</td><td>完整体验</td><td>7月18日（周六）</td><td>8月11日（周二）</td><td>8月12日（周三）上午</td></tr>
+    </table>
+    <div class="note">Flagship Camp 是完整体验整个英式夏令营项目。如孩子仅报名单营课程，仍可申请升级至 Flagship Camp，联系 hello@thegep.com。</div>
+  </div></div>
+</div>
+
+<!-- ============ 出发前准备 ============ -->
+<div class="qa-item" data-cat="before" data-keywords="出发前 准备 清单 同意书 OPT 牛津 测试 分班 航班 说明会 MDAC 保险 词典 姓名 标签 药物 监护人 邀请函 SEN">
+  <div class="qa-header"><span class="tag">出发前准备</span><span class="question">出发前需要完成哪些事项？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <table>
+      <tr><th>事项</th><th>说明</th></tr>
+      <tr><td>提交家长同意书</td><td>包括医疗授权、校外参访、游泳活动及寄宿相关文件，链接发送至注册邮箱</td></tr>
+      <tr><td>完成牛津英语分级测试（OPT）</td><td>开营前至少 2 周完成。链接由 bsscamp@epsomschool.com 发送。依据成绩分班，不接受与朋友同班或指定班级申请</td></tr>
+      <tr><td>查看行李清单</td><td>当前为参考建议，完整行李说明将另行发送</td></tr>
+      <tr><td>确认航班及接送安排</td><td>告知是搭乘营队统一带队航班还是家长自行送达</td></tr>
+      <tr><td>参加家长说明会</td><td>提供英语、中文、韩语及日语场次，每个家庭至少参加一场</td></tr>
+    </table>
+    <div class="warning"><strong>OPT 重要提醒：</strong>请尽早完成测试！2025年许多家庭因拖延或无法打开链接而影响分班。收到链接后立即尝试登入，如无法使用请第一时间联系。未在截止日期前完成的学生，将在抵达当天按年龄临时分班。</div>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="before" data-keywords="行前检查 清单 出发 检查项 checklist">
+  <div class="qa-header"><span class="tag">出发前准备</span><span class="question">行前检查清单有哪些项目？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li>☐ 已提交所有同意书（医疗、校外参访、游泳及寄宿）</li>
+      <li>☐ 已于开营前至少 2 周完成牛津英语分级测试（OPT）</li>
+      <li>☐ 已参加家长说明会</li>
+      <li>☐ 已向 GEP 确认航班及接送安排</li>
+      <li>☐ 已于航班起飞前 3 天内完成 MDAC（马来西亚电子入境卡）申报</li>
+      <li>☐ 已购买完整的旅游及医疗保险</li>
+      <li>☐ 已准备纸质双语词典（英语及母语）</li>
+      <li>☐ 所有个人物品均已贴上英文姓名标签</li>
+      <li>☐ 所有药物均已附英文标签及医生处方</li>
+      <li>☐ 已准备马币现金（校园内无法兑换货币）</li>
+      <li>☐ 如家长营期间不在马来西亚，已指定本地监护人</li>
+      <li>☐ 已打印邀请函（入境时移民局可能要求出示）</li>
+      <li>☐ 已如实申报所有特殊教育需求（SEN）、学习需求、身体或心理健康状况</li>
+    </ul>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="before" data-keywords="任务卡 岛屿设计 游戏设计 倒计时 开营前 准备活动">
+  <div class="qa-header"><span class="tag">出发前准备</span><span class="question">开营前的倒计时任务卡是什么？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p><strong>9-12岁：打造专属你的岛屿任务</strong></p>
+    <ul>
+      <li>在一张纸上创造一座属于自己的岛屿（可以画、可以写，可用英语或母语）</li>
+      <li>至少包含：岛屿名字、有趣的地方、特色食物饮料、动物或神奇生物、规则、旗帜设计、一个惊喜</li>
+      <li>还需展示：喜欢的一件事、不太喜欢的一件事、夏天想尝试的一件事</li>
+      <li>第一天带到营地分享（展示给全班、搭档/小组、或贴在墙上）</li>
+    </ul>
+    <p><strong>13岁以上：你的游戏设计方案</strong></p>
+    <ul>
+      <li>从三种类型中任选一种提案：数字游戏创意、团体游戏/活动、全营挑战任务</li>
+      <li>一页纸包含：名称、类型、简短描述、3-7条规则、所需物品、如何获胜、为什么有趣</li>
+      <li>可选主题：夏天、旅行、英国校园生活、团队合作</li>
+      <li>必须安全、不容忍欺凌排挤、每个人都可参与</li>
+      <li>第一天带到营地，优秀创意可能被选为真正的营地活动</li>
+    </ul>
+    <div class="note">任务卡完全自愿参与，目的是带来乐趣。所需时间约1小时。</div>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="before" data-keywords="阅读 清单 书单 电影 英语准备 常用语 活动">
+  <div class="qa-header"><span class="tag">出发前准备</span><span class="question">出发前有哪些阅读和活动建议清单？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p><strong>9-12岁阅读清单（按难度分级）：</strong></p>
+    <ul>
+      <li><strong>刚刚起步：</strong>Dog Man, Elephant and Piggie, Frog and Toad, The Cat in the Hat</li>
+      <li><strong>越来越有信心：</strong>Diary of a Wimpy Kid, Horrid Henry, Charlotte's Web, The Magic Faraway Tree</li>
+      <li><strong>准备好挑战：</strong>Charlie and the Chocolate Factory, Because of Winn-Dixie, The Wonderful Wizard of Oz, Matilda</li>
+    </ul>
+    <p><strong>13岁以上阅读清单：</strong></p>
+    <ul>
+      <li><strong>刚接触英语：</strong>The Arrival, Smile, New Kid, Oxford Bookworms Library (Starter)</li>
+      <li><strong>刚刚起步：</strong>Holes, Wonder, Diary of a Wimpy Kid, The Firework-Maker's Daughter</li>
+      <li><strong>越来越有信心：</strong>Percy Jackson, The Curious Incident..., Charlie and the Chocolate Factory, Matilda</li>
+      <li><strong>准备好挑战：</strong>Harry Potter Book 1, The Giver, Coraline, Artemis Fowl</li>
+    </ul>
+    <p><strong>电影推荐：</strong>Paddington, Matilda, Charlie and the Chocolate Factory, How to Train Your Dragon, Harry Potter, Wonder, The Hunger Games, Percy Jackson 等</p>
+    <p><strong>其他有趣点子：</strong>听英文歌记歌词、看英语视频、给物品贴英文标签、每天写一句英语日记、玩英语单词游戏、读英文食谱做菜</p>
+    <div class="note">全部自愿参与，没有压力。什么都不做也完全没关系。最重要的是感到期待和兴奋。</div>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="before" data-keywords="常用语 多语言 韩语 日语 俄语 打招呼 翻译">
+  <div class="qa-header"><span class="tag">出发前准备</span><span class="question">出发前可以练习哪些常用英语短语？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p>手册提供了中/韩/日/俄四语对照的常用语：</p>
+    <ul>
+      <li>Hello! / My name is ___. / Nice to meet you.</li>
+      <li>Can I play too? / Can I join you?（我可以一起玩吗？/ 我可以加入你们吗？）</li>
+      <li>Thank you. / Thank you very much.</li>
+      <li>I do not understand. Could you say that again?（我不太明白，可以再说一次吗？）</li>
+      <li>Excuse me, where is the bathroom?（请问洗手间在哪里？）</li>
+      <li>Can you help me, please? / That was really fun! / See you tomorrow!</li>
+      <li>Good night.（晚安）</li>
+    </ul>
+    <div class="note">大声朗读练习即可，用你觉得最自在的方式。</div>
+  </div></div>
+</div>
+
+<!-- ============ 日程安排 ============ -->
+<div class="qa-item" data-cat="schedule" data-keywords="日程 时间表 日常 安排 课表 一天">
+  <div class="qa-header"><span class="tag">日程安排</span><span class="question">日常课程时间表是怎样的？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <table>
+      <tr><th>时间</th><th>内容</th></tr>
+      <tr><td>7:00 - 8:30</td><td>起床及早餐</td></tr>
+      <tr><td>9:00 - 12:00</td><td>英语课程</td></tr>
+      <tr><td>12:00 - 13:45</td><td>午餐及更换运动服</td></tr>
+      <tr><td>13:45 - 15:00</td><td>英语课程或体育训练</td></tr>
+      <tr><td>15:00 - 18:00</td><td>体育学院课程及 CCA 活动</td></tr>
+      <tr><td>18:00 - 19:00</td><td>晚餐及洗漱</td></tr>
+      <tr><td>19:00 - 20:00</td><td>晚间活动</td></tr>
+      <tr><td>21:00</td><td>熄灯休息</td></tr>
+    </table>
+    <p><strong>课程内容包括：</strong>英语学习、精英体育训练、创意拓展活动、晚间活动</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="schedule" data-keywords="抵达日 第一天 安排 欢迎入住">
+  <div class="qa-header"><span class="tag">日程安排</span><span class="question">抵达日（第一天）的安排是什么？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <table>
+      <tr><th>时间</th><th>活动</th></tr>
+      <tr><td>14:00 - 17:00</td><td>分批抵达及欢迎活动</td></tr>
+      <tr><td>17:30 - 20:00</td><td>晚餐</td></tr>
+      <tr><td>20:00 - 21:00</td><td>安全须知及营规说明</td></tr>
+      <tr><td>21:00 - 22:00</td><td>宿舍介绍及休息时间</td></tr>
+    </table>
+    <p><strong>开营第一天重点：</strong>乐趣、联结、让每个人尽快安顿下来</p>
+    <ul>
+      <li><strong>抵达与欢迎：</strong>工作人员全程帮助，无论家长陪同还是随行老师陪同</li>
+      <li><strong>展示与分享：</strong>可展示在家完成的任务卡（岛屿设计/游戏设计），贴墙上或讲给新朋友听</li>
+      <li><strong>游戏活动：</strong>下午的简单游戏、团队挑战和奖品环节</li>
+    </ul>
+    <div class="note">抵达时间 14:00-17:00（如非乘坐随行包机抵达）。地点：埃普索姆学院马来西亚，正门入口。需携带：任务卡（如有）、行李、灿烂笑容。其余一切由营队提供。</div>
+  </div></div>
+</div>
+
+<!-- ============ 交通抵达 ============ -->
+<div class="qa-item" data-cat="transport" data-keywords="签证 visa 免签 入境 MDAC 电子入境卡 护照">
+  <div class="qa-header"><span class="tag">交通抵达</span><span class="question">前往马来西亚需要签证吗？入境有什么要求？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p>大多数参加夏令营的家庭前往马来西亚<strong>无需申请签证</strong>。</p>
+    <table>
+      <tr><th>国家/地区</th><th>免签停留</th></tr>
+      <tr><td>中国</td><td>最长 30 天</td></tr>
+      <tr><td>韩国</td><td>最长 90 天</td></tr>
+      <tr><td>日本</td><td>最长 90 天</td></tr>
+      <tr><td>台湾</td><td>最长 30 天</td></tr>
+      <tr><td>香港</td><td>最长 90 天</td></tr>
+      <tr><td>俄罗斯 / 哈萨克斯坦</td><td>最长 30 天</td></tr>
+    </table>
+    <div class="warning"><strong>护照有效期</strong>需至少超过入境日期 6 个月以上。建议预订机票前向当地使领馆确认最新入境政策。</div>
+    <div class="note"><strong>MDAC（马来西亚电子入境卡）：</strong>所有入境访客须于航班起飞前 3 天内完成申报。登录 imigresen-online.imi.gov.my/mdac/main 填写，入境时向移民局出示确认页面。</div>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="transport" data-keywords="陪同航班 统一航班 带队 集合 行李标签 红色 穿着">
+  <div class="qa-header"><span class="tag">交通抵达</span><span class="question">陪同航班（统一带队航班）有什么注意事项？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <table>
+      <tr><th>项目</th><th>说明</th></tr>
+      <tr><td>穿着要求</td><td>请穿着<strong>红色上衣</strong>（T恤、卫衣或连衣裙均可），方便工作人员识别</td></tr>
+      <tr><td>行李标签</td><td>注明学生英文全名，写明：Epsom College Malaysia, Bandar Enstek, Negeri Sembilan 71760</td></tr>
+      <tr><td>护照管理</td><td>出发后统一由带队老师保管，发放彩带用于识别行李</td></tr>
+      <tr><td>集合时间</td><td>航班起飞前 3 小时到达机场</td></tr>
+      <tr><td>行李额度</td><td>托运 20 公斤 + 手提 7 公斤</td></tr>
+      <tr><td>机上餐食</td><td>已包含餐食，不包含饮用水，请自备水壶</td></tr>
+      <tr><td>带队老师联系方式</td><td>出发前 3 天发送</td></tr>
+      <tr><td>货币兑换</td><td>请在出发前完成，校园内无法兑换</td></tr>
+      <tr><td>飞行期间药物</td><td>放入密封袋并注明英文服药说明，登机前交给带队老师</td></tr>
+    </table>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="transport" data-keywords="自行航班 自行安排 非统一航班 家长送达 责任">
+  <div class="qa-header"><span class="tag">交通抵达</span><span class="question">如果孩子乘坐自行安排的航班怎么办？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li>带队老师<strong>不负责</strong>出发机场的管理工作</li>
+      <li>飞行期间由<strong>家长自行负责</strong></li>
+      <li>学校责任从学生<strong>抵达马来西亚爱普森国际学校后</strong>开始</li>
+    </ul>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="transport" data-keywords="接送 接驳巴士 Grab YPTA 机场 交通 Tune Hotel">
+  <div class="qa-header"><span class="tag">交通抵达</span><span class="question">从机场到校园有哪些交通方式？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <table>
+      <tr><th>交通方式</th><th>说明</th></tr>
+      <tr><td>免费接驳巴士</td><td>Tune Hotel 至校园</td></tr>
+      <tr><td>Grab / InDrive</td><td>输入学校地址即可</td></tr>
+      <tr><td>YPTA 机场接送服务</td><td>每程 RM110，预订邮箱 hello@thegep.com</td></tr>
+    </table>
+    <p><strong>接待服务台位置：</strong>Tune Hotel KLIA2 Terminal 2</p>
+    <p>步行路线：完成入境手续后离开海关区域 → 靠左行走 → 按照 BUS / TAXI 指示牌前往 → 搭乘电梯至 Carpark B（P3层），全程步行约 8 分钟。</p>
+  </div></div>
+</div>
+
+<!-- ============ 行李物品 ============ -->
+<div class="qa-item" data-cat="luggage" data-keywords="行李 清单 物品 携带 服装 鞋 护理 必备 学习 药品 气候">
+  <div class="qa-header"><span class="tag">行李物品</span><span class="question">行李清单需要准备哪些物品？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <div class="note">7-8月属马来西亚旱季与雨季交替期，平均气温 28°C-35°C，炎热潮湿、午后偶有雷阵雨、室内空调较凉。建议轻便透气服装 + 一件薄外套。</div>
+    <table>
+      <tr><th>类别</th><th>建议物品</th></tr>
+      <tr><td>服装类</td><td>7件T恤、5件休闲上衣、5条长裤/牛仔裤/裙子、7条短裤、7双袜子、5套睡衣、1顶帽子、1件防晒泳衣上衣（Rash Vest，水上活动必备）、1套泳衣、泳帽、泳镜、1件轻薄外套、1件白色T恤（Colour Run活动）</td></tr>
+      <tr><td>鞋类</td><td>运动鞋、凉鞋或休闲鞋</td></tr>
+      <tr><td>个人护理</td><td>洗发水、沐浴露、牙刷牙膏、SPF50+防晒霜、止汗用品、毛巾2条、吹风机（220V）、折叠雨伞、女性卫生用品（如需）</td></tr>
+      <tr><td>必备物品</td><td>小锁头、防水袋、<strong>英式转换插头</strong>、手机充电器、已贴姓名标签的水壶、纸质邀请函</td></tr>
+      <tr><td>学习用品</td><td>英文与母语双语词典、文具盒</td></tr>
+    </table>
+    <div class="warning"><strong>药品：</strong>请携带足够整个营期使用的药物。所有药物必须：① 英文标签 ② 医生处方 ③ 抵达后交给医疗团队保管。学校医疗室可提供 Paracetamol（退烧止痛药）和咳嗽糖浆。</div>
+    <div class="note">请在所有个人物品上标注学生英文全名。学校每周安排两次洗衣服务，确保衣物标记姓名以避免遗失。</div>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="luggage" data-keywords="洗衣 洗衣服务 频次 姓名">
+  <div class="qa-header"><span class="tag">行李物品</span><span class="question">洗衣服务怎么安排？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li>每周两次洗衣服务</li>
+      <li>学生需将衣物装入洗衣袋</li>
+      <li>洗净衣物通常在下一次洗衣日前归还</li>
+      <li><strong>务必为所有物品贴上英文姓名标签</strong>，以避免遗失</li>
+    </ul>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="luggage" data-keywords="转换插头 插头 类型 电压 电器">
+  <div class="qa-header"><span class="tag">行李物品</span><span class="question">需要带哪种转换插头？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p>马来西亚使用 <strong>Type G（英式三脚插头）</strong>。吹风机需 220V。</p>
+  </div></div>
+</div>
+
+<!-- ============ 课程活动 ============ -->
+<div class="qa-item" data-cat="course" data-keywords="英语课程 课程 CEFR 小班 教材 分班 水平 主题">
+  <div class="qa-header"><span class="tag">课程活动</span><span class="question">英语课程是怎么安排的？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li>专为 9-17 岁设计，依据 <strong>CEFR</strong>（欧洲共同语言参考标准），涵盖 Pre-A1 至 C1+ 各水平</li>
+      <li><strong>小班制</strong>：每班最多 20 名学生，配 1 位英语教师 + 1 位教学助理</li>
+      <li><strong>无电子设备教学</strong>：课堂不使用电子设备，鼓励面对面交流</li>
+      <li>结合 <strong>Rosenshine 高效教学法</strong></li>
+    </ul>
+    <p><strong>课程主题：</strong>认识彼此、家庭与日常生活、旅行与假期、美食与饮品、运动与兴趣爱好、我们美丽的世界、梦想与未来、节日与庆典</p>
+    <p><strong>英语实践活动：</strong>小小厨神、戏剧表演、面试技巧、少年发明家、故事创作、世界文化探索、辩论与讨论</p>
+    <p><strong>分班流程：</strong>所有学生依据 OPT 预先分班 → 第一周教师观察表现 → 如有需要适当调整。每位学生获得英语学习进度报告 + 结业证书。</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="course" data-keywords="体育 网球 高尔夫 足球 学院 运动 训练">
+  <div class="qa-header"><span class="tag">课程活动</span><span class="question">体育学院课程有哪些项目？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p>每位学生每天参加一项体育学院课程，根据人数及场地安排分组。</p>
+    <table>
+      <tr><th>项目</th><th>合作机构</th><th>说明</th></tr>
+      <tr><td>网球</td><td>莫拉托格鲁网球学院</td><td>专业教练团队执教，需穿运动鞋</td></tr>
+      <tr><td>高尔夫</td><td>高尔夫尊利百特学院</td><td>全球领先青少年高尔夫训练体系，专注技术、挥杆及比赛能力，需穿运动鞋</td></tr>
+      <tr><td>足球</td><td>马来西亚 LALIGA 西甲足球学院</td><td>UEFA Pro 认证西甲教练团队，需穿运动鞋 + 佩戴护腿板</td></tr>
+    </table>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="course" data-keywords="课外活动 CCA 晚间活动 创意 运动">
+  <div class="qa-header"><span class="tag">课程活动</span><span class="question">课外活动（CCA）和晚间活动有哪些？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p><strong>课外活动（CCA）：</strong>游泳、篮球、排球、躲避球、艺术与手工、STEM 科创活动、戏剧、音乐</p>
+    <p><strong>晚间活动：</strong>文化主题之夜、宿舍间竞赛、戏剧表演、音乐活动、乒乓球、台球、健身房活动等</p>
+    <div class="note">所有活动由专业老师/工作人员带领，全程以英语进行。</div>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="course" data-keywords="证书 报告 结业 进度">
+  <div class="qa-header"><span class="tag">课程活动</span><span class="question">孩子将获得哪些证书和报告？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li><strong>英式夏令营结业证书</strong>（由班主任亲自颁发）</li>
+      <li><strong>个人英语学习进度报告</strong></li>
+    </ul>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="course" data-keywords="分班 朋友 同班 指定 OPT 年龄">
+  <div class="qa-header"><span class="tag">课程活动</span><span class="question">可以和朋友同班吗？可以指定班级吗？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p><strong>不可以。</strong>所有学生依据 OPT 成绩分班，<strong>不接受与朋友同班或指定班级申请</strong>。教师会在第一周根据课堂表现进行再次评估，如有需要会适当调整。</p>
+  </div></div>
+</div>
+
+<!-- ============ 校外参访 ============ -->
+<div class="qa-item" data-cat="trip" data-keywords="校外 参访 出游 trip 吉隆坡 马六甲 水上乐园">
+  <div class="qa-header"><span class="tag">校外参访</span><span class="question">校外参访活动有哪些？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p>学生最多可参与四项目的地参访活动，所有活动由学校统一安排与监管，仅限夏令营学生参加。</p>
+
+    <p><strong>Discovery Camp 1 | 吉隆坡 — Petrosains 科学馆 & Suria KLCC</strong></p>
+    <ul>
+      <li>位于吉隆坡双子塔内，马来西亚最受欢迎的互动式科学馆之一</li>
+      <li>太空探索区：模拟火箭发射与行星模型展示</li>
+      <li>恐龙展区：史前生物及化石展示</li>
+      <li>风力模拟器：体验热带风暴的强大威力</li>
+      <li>参观后前往 Suria KLCC 商场自由参观及用餐</li>
+    </ul>
+
+    <p><strong>Discovery Camp 1 | 吉隆坡 — Royal Selangor 皇家雪兰莪锡器工坊</strong></p>
+    <ul>
+      <li>超过 135 年历史，马来西亚最具代表性的锡器品牌</li>
+      <li>亲手制作锡器碗，了解工艺制作过程，认识马来西亚传统工艺</li>
+      <li>每位学生可带回自己的作品作为纪念</li>
+    </ul>
+
+    <p><strong>Discovery Camp 2 | 马六甲 — A'Famosa Resort 野生动物探险</strong></p>
+    <ul>
+      <li>Safari 观光车探索开放式动物园</li>
+      <li>Monkey Island 游船</li>
+      <li>观赏卷尾猴、狐猴、长臂猿、老虎、长颈鹿、火烈鸟、大象等 100+ 种动物</li>
+      <li>Wild Wild West Show、鸟类表演及大象表演</li>
+    </ul>
+
+    <p><strong>Flagship Camp ONLY — SplashMania 水上乐园</strong></p>
+    <ul>
+      <li>18 英亩热带雨林主题园区，39 项水上滑道</li>
+      <li>距学校仅 20 分钟车程</li>
+      <li>Shaka Waka：78 米高速滑道，配灯光与音乐</li>
+      <li>Atlantis VR：马来西亚首个 VR 虚拟现实水上滑道</li>
+      <li>漂流河、造浪池及多种水上设施</li>
+    </ul>
+    <div class="note">SplashMania 仅限 Flagship Camp 学生参加。单营学生可申请升级至 Flagship Camp，联系 hello@thegep.com。</div>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="trip" data-keywords="校园欢乐日 Colour Run 水滑道 美食节 充气 电影 disco">
+  <div class="qa-header"><span class="tag">校外参访</span><span class="question">校园欢乐日有哪些活动？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li><strong>Colour Run 彩色跑：</strong>穿白色 T 恤出发，沿途彩色粉末站，结束时变彩虹</li>
+      <li><strong>Giant Slip and Slide 巨型水滑道：</strong>学校操场超长水滑道及喷水区域</li>
+      <li><strong>Malaysian Food Festival 马来西亚美食节：</strong>椰浆饭、沙爹、炒粿条、新鲜热带水果</li>
+      <li><strong>Food Trucks and Inflatables：</strong>美食餐车、巨型充气障碍赛、弹跳城堡</li>
+      <li><strong>Giant Games 巨型游戏：</strong>巨型国际象棋、巨型叠叠乐、槌球</li>
+      <li><strong>更多：</strong>电影之夜、Disco 舞会、英式下午茶、卡拉 OK、闭营典礼</li>
+    </ul>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="trip" data-keywords="家长随团 校外 家长参加 参访 陪同">
+  <div class="qa-header"><span class="tag">校外参访</span><span class="question">家长可以随团参加校外活动吗？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p><strong>不可以。</strong>基于儿童保护政策（Child Protection Policy），家长及亲属不可随团参加校外活动。每次校外参访均有医疗人员随行。</p>
+  </div></div>
+</div>
+
+<!-- ============ 寄宿生活 ============ -->
+<div class="qa-item" data-cat="boarding" data-keywords="宿舍 寄宿 房间 分配 Carr Crawfurd Granville Holman Propert Rosebery">
+  <div class="qa-header"><span class="tag">寄宿生活</span><span class="question">宿舍是怎么安排的？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li>六大学生宿舍：<strong>Carr, Crawfurd, Granville, Holman, Propert, Rosebery</strong></li>
+      <li>每栋宿舍配备：宿舍家长、宿管老师和营队辅导员，全天候值班</li>
+      <li>所有工作人员均接受儿童保护培训</li>
+    </ul>
+    <table>
+      <tr><th>组别</th><th>配置</th></tr>
+      <tr><td>低龄组</td><td>每栋宿舍至少 5 名全职学生关顾人员</td></tr>
+      <tr><td>高龄组</td><td>每栋宿舍至少 3 名全职学生关顾人员</td></tr>
+    </table>
+    <p><strong>房间分配：</strong>按性别分配、按年龄分组、在可行情况下参考朋友申请</p>
+    <div class="warning"><strong>房间调整：</strong>宿舍房间一经最终确认后，<strong>不接受换房申请</strong>。</div>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="boarding" data-keywords="兄弟姐妹 同住 房间 分房 朋友">
+  <div class="qa-header"><span class="tag">寄宿生活</span><span class="question">兄弟姐妹可以同住吗？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p>学校会尽量考虑相关申请，但最终安排仍将依据<strong>性别、年龄及学生关顾需求</strong>决定。</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="boarding" data-keywords="护照 保管 贵重物品 离营柜台">
+  <div class="qa-header"><span class="tag">寄宿生活</span><span class="question">护照和贵重物品如何保管？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li>护照由<strong>寄宿团队安全保管</strong></li>
+      <li>贵重物品由寄宿团队妥善保管</li>
+      <li>结营日可在下午 2:30 后于离营柜台领取护照、贵重物品及零用钱</li>
+    </ul>
+    <div class="warning">GEP 对未标示姓名的遗失物品概不负责。请务必为所有物品标注英文姓名。</div>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="boarding" data-keywords="想家 homesick 想念 适应 情绪">
+  <div class="qa-header"><span class="tag">寄宿生活</span><span class="question">孩子想家怎么办？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li>想家是寄宿初期常见且正常的情绪反应，尤其入营初期更普遍</li>
+      <li>工作人员均接受相关培训并提供适当支持</li>
+      <li>建议家长<strong>避免提前向孩子承诺接回安排</strong>，以免影响适应过程</li>
+      <li>学校建议家长在营期<strong>第一周尽量减少与孩子联系</strong>，过早频繁联系可能加重想家情绪</li>
+      <li>如出现严重想家情绪，学校将主动联系家长</li>
+    </ul>
+  </div></div>
+</div>
+
+<!-- ============ 餐饮 ============ -->
+<div class="qa-item" data-cat="food" data-keywords="餐饮 吃饭 饭菜 米饭 亚洲餐 自助 三餐 点心">
+  <div class="qa-header"><span class="tag">餐饮</span><span class="question">餐饮是怎么安排的？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li>宿舍每天提供<strong>三餐自助餐</strong>，上午、下午和晚上还有点心</li>
+      <li>每餐都有<strong>米饭、面条和大家熟悉的口味</strong>，同时也提供西式餐饮</li>
+      <li>每餐供应<strong>清真餐（Halal）</strong>和<strong>素食</strong></li>
+      <li>所有餐点均会标示<strong>过敏原信息</strong></li>
+    </ul>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="food" data-keywords="过敏 食物过敏 过敏原 饮食 特殊饮食">
+  <div class="qa-header"><span class="tag">餐饮</span><span class="question">孩子有食物过敏怎么处理？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li>请于<strong>报名时提前申报</strong>过敏情况</li>
+      <li>相关学生将获得<strong>彩色识别挂绳</strong></li>
+      <li>所有餐点均会标示过敏原信息</li>
+    </ul>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="food" data-keywords="外带食物 外送 零食 带吃的">
+  <div class="qa-header"><span class="tag">餐饮</span><span class="question">可以给孩子带食物或外送吗？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li><strong>外带食物不可带入餐厅</strong></li>
+      <li><strong>外送服务仅限事先批准</strong></li>
+    </ul>
+  </div></div>
+</div>
+
+<!-- ============ 健康安全 ============ -->
+<div class="qa-item" data-cat="health" data-keywords="医疗 医疗室 护士 生病 发烧 医院 药物">
+  <div class="qa-header"><span class="tag">健康安全</span><span class="question">医疗支持是怎样的？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <table>
+      <tr><th>服务</th><th>配置</th><th>时间</th><th>电话</th></tr>
+      <tr><td>日间护理</td><td>4名护士 · 医疗室（Medical Room）</td><td>7:30am – 8:00pm</td><td>+60 16-224 5842</td></tr>
+      <tr><td>夜间护理</td><td>3名护士 · 疗养室（Sanatorium）</td><td>8:00pm 起</td><td>+60 16-224 0670</td></tr>
+    </table>
+    <p><strong>药物管理：</strong>所有药物须在抵达当天交由医疗团队统一保管，需附英文标签及医生处方。除肾上腺素自动注射器（EpiPen）及哮喘吸入器外，学生不得自行保管或服用药物。</p>
+    <p><strong>学校医疗室可提供：</strong>Paracetamol（退烧止痛药）、咳嗽糖浆</p>
+    <p><strong>送院情况：</strong>如出现疑似骨折、脑震荡、体温超 39°C、严重脱水、严重过敏反应或呼吸困难等，学校将安排送院，指定工作人员全程陪同，并第一时间通知家长。</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="health" data-keywords="保险 医疗保险 旅游保险 医院 押金">
+  <div class="qa-header"><span class="tag">健康安全</span><span class="question">医疗保险和医院押金怎么处理？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <table>
+      <tr><th>保险状态</th><th>所需医院押金</th></tr>
+      <tr><td>未购买旅游保险（普通病房）</td><td>RM 2,000</td></tr>
+      <tr><td>未购买旅游保险（涉及手术）</td><td>RM 3,500</td></tr>
+      <tr><td>已购买有效保险</td><td>RM 300</td></tr>
+    </table>
+    <div class="warning">校外医疗费用将从安全押金中扣除。务必购买完整的旅游及医疗保险！</div>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="health" data-keywords="游泳 水上 安全 评估 泳衣">
+  <div class="qa-header"><span class="tag">健康安全</span><span class="question">游泳和水上活动安全怎么保障？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li>所有学生将在<strong>抵达当天进行游泳能力评估</strong></li>
+      <li>参与水上活动时须穿着<strong>防晒泳衣上衣（Rash Vest）</strong></li>
+      <li>请家长提前准备并纳入行李清单</li>
+    </ul>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="health" data-keywords="雾霾 空气 API 污染 室内">
+  <div class="qa-header"><span class="tag">健康安全</span><span class="question">如果有雾霾天气怎么处理？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p>每年 7-8 月马来西亚可能出现季节性雾霾。当户外空气污染指数（API）超过安全标准时，所有户外活动将<strong>调整至室内进行</strong>。学校已制定完善的应对措施和室内替代活动。</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="health" data-keywords="主动联系 家长 体温 38.5 行为 安全">
+  <div class="qa-header"><span class="tag">健康安全</span><span class="question">学校什么情况下会主动联系家长？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li>学生体温达到或超过 <strong>38.5°C</strong></li>
+      <li>需要超出基础急救范围的医疗处理</li>
+      <li>出现严重想家情绪</li>
+      <li>出现行为问题</li>
+      <li>涉及学生安全保护事件</li>
+      <li>因任何原因需要家长接回学生</li>
+    </ul>
+    <div class="note">服务时间：09:00 – 21:00（马来西亚时间），回复时间 24-48 小时内。</div>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="health" data-keywords="特殊教育 SEN 学习差异 障碍 支持 融合">
+  <div class="qa-header"><span class="tag">健康安全</span><span class="question">有特殊教育需求（SEN）的孩子能获得什么支持？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p>请家长于<strong>报名阶段如实申报</strong>学习差异、身体障碍、心理健康需求及医疗需求。学校可提供：</p>
+    <ul>
+      <li>额外作答时间</li>
+      <li>视觉辅助工具</li>
+      <li>安静学习空间</li>
+      <li>规律化日程安排</li>
+      <li>伙伴支持（Buddy Support）</li>
+      <li>调整后的学习任务</li>
+    </ul>
+    <div class="note">学校越早获得相关信息，便越能提供充分且合适的支持安排。</div>
+  </div></div>
+</div>
+
+<!-- ============ 电子设备沟通 ============ -->
+<div class="qa-item" data-cat="device" data-keywords="手机 电子设备 管理 保管 使用 时间">
+  <div class="qa-header"><span class="tag">电子设备沟通</span><span class="question">电子设备怎么管理？什么时候可以用手机？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p>学生的手机及电子设备将在<strong>抵达日统一保管</strong>。</p>
+    <table>
+      <tr><th>时间</th><th>使用权限</th></tr>
+      <tr><td>上课日及活动日</td><td>由工作人员保管，不开放使用</td></tr>
+      <tr><td>休息日</td><td>全天归还给学生</td></tr>
+      <tr><td>校外出游日</td><td>当日归还，返校后收回</td></tr>
+    </table>
+    <div class="note">目的是营造沉浸式英语环境，帮助学生建立真实的人际关系。</div>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="device" data-keywords="联系 通话 微信 KakaoTalk LINE 沟通 第一周">
+  <div class="qa-header"><span class="tag">电子设备沟通</span><span class="question">家长可以多久联系孩子一次？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li>学生可在<strong>休息日及校外出游日</strong>使用电子设备与家人联系</li>
+      <li>可以使用微信、KakaoTalk、LINE 等通讯软件</li>
+      <li><strong>第一周建议家长尽量减少联系</strong>，帮助孩子顺利适应寄宿生活</li>
+      <li>第一周后：休息日是主要家庭通话时间</li>
+      <li>如有紧急情况，可通过学校咨询渠道联系：http://event.epsomcollege.edu.my/ecim_inquiry</li>
+    </ul>
+    <div class="warning">过早频繁联系可能加重孩子的想家情绪。</div>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="device" data-keywords="照片 更新 安全情况 了解 近况">
+  <div class="qa-header"><span class="tag">电子设备沟通</span><span class="question">如何确认孩子的情况和安全？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li>学校将通过<strong>每周邮件更新</strong>、<strong>私密照片相册</strong>及<strong>紧急电话通知</strong>让家长及时了解学生情况</li>
+      <li>学生个人照片仅通过安全的私人链接分享</li>
+    </ul>
+  </div></div>
+</div>
+
+<!-- ============ 零用钱 ============ -->
+<div class="qa-item" data-cat="money" data-keywords="零用钱 现金 马币 货币 兑换 金额 保管">
+  <div class="qa-header"><span class="tag">零用钱</span><span class="question">零用钱怎么准备和管理？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <table>
+      <tr><th>营期</th><th>建议金额</th></tr>
+      <tr><td>Discovery Camp</td><td>RM 500 以内</td></tr>
+      <tr><td>Flagship Camp</td><td>RM 1000 以内</td></tr>
+    </table>
+    <p><strong>保管方式：</strong>所有现金由宿舍舍监（Matron）统一保管，学生不会随身携带大量现金，根据需要分次发放。</p>
+    <table>
+      <tr><th>活动类型</th><th>建议消费</th></tr>
+      <tr><td>校园课程日</td><td>RM 30/天</td></tr>
+      <tr><td>校外参访日</td><td>RM 100 - RM 200/天</td></tr>
+      <tr><td>运动会及嘉年华</td><td>无需额外消费</td></tr>
+    </table>
+    <div class="warning"><strong>校园内不提供货币兑换服务。</strong>请务必在出发前准备足够的马币。</div>
+    <p><strong>参考汇率：</strong>人民币 1 元 ≈ 马币 0.60 ｜ 韩元 1000 元 ≈ 马币 3.30 ｜ 日元 100 元 ≈ 马币 3.00（以实时为准）</p>
+  </div></div>
+</div>
+
+<!-- ============ 政策条款 ============ -->
+<div class="qa-item" data-cat="policy" data-keywords="取消 退款 退费 押金 credit note 行政费">
+  <div class="qa-header"><span class="tag">政策条款</span><span class="question">取消和退款政策是怎样的？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li>开营前超过 <strong>60 个工作日</strong>取消：可申请退款，扣除 RM 1,000 行政费用及相关交易手续费</li>
+      <li>60 个工作日以内取消：如书面说明理由获批准，已缴费用可转换为有效期 <strong>一年</strong>的学费抵扣凭证（Credit Note）</li>
+      <li>如未获批准：除安全押金外，其余费用不予退还</li>
+      <li><strong>缺席课程、延迟入营或提前离营均不予退款</strong></li>
+    </ul>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="policy" data-keywords="安全押金 security deposit 押金 退还 补足">
+  <div class="qa-header"><span class="tag">政策条款</span><span class="question">安全押金是多少？怎么退还？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li>安全押金为 <strong>RM 2,000</strong>，须于开营前一周缴付</li>
+      <li>用于支付设施损坏赔偿、医疗费用及其他额外支出</li>
+      <li>如押金余额低于总额的 <strong>30%</strong>，须于<strong>两天内</strong>补足</li>
+      <li>未使用余额将于营期结束后 <strong>30 天内</strong>退还</li>
+    </ul>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="policy" data-keywords="监护人 guardianship 本地监护人 不在马来西亚">
+  <div class="qa-header"><span class="tag">政策条款</span><span class="question">如果家长营期不在马来西亚，需要指定监护人吗？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li>如家长营期不在马来西亚，<strong>须指定一位本地监护人</strong></li>
+      <li>监护人需满足：可于 <strong>3 小时内</strong>抵达学校、随时保持联络、有权代表家长作出决定</li>
+      <li>如未指定监护人，GEP 将代为安排，费用为<strong>每日 RM 800</strong>，从安全押金中扣除</li>
+    </ul>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="policy" data-keywords="行为规范 纪律 退营 欺凌 暴力 毒品 酒精">
+  <div class="qa-header"><span class="tag">政策条款</span><span class="question">行为规范和纪律管理是怎样的？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p><strong>核心价值观：</strong>尊重（Respect）、合作（Cooperation）、安全意识（Safety）、责任感（Responsibility）、守时（Punctuality）</p>
+    <table>
+      <tr><th>阶段</th><th>处理措施</th></tr>
+      <tr><td>1</td><td>口头警告（Verbal Warning）</td></tr>
+      <tr><td>2</td><td>暂停部分活动权限（Loss of Privilege）</td></tr>
+      <tr><td>3</td><td>通知家长（Parent Notification）</td></tr>
+      <tr><td>4</td><td>制定行为改善计划（Behaviour Plan）</td></tr>
+      <tr><td>5</td><td>强制退营（Sanctioned Withdrawal）</td></tr>
+    </table>
+    <div class="warning"><strong>零容忍政策：</strong>涉及暴力行为、欺凌行为或毒品/酒精使用，学校有权直接执行强制退营，费用概不退还。家长须于收到通知后<strong>次日下午 5:00 前</strong>完成接回安排。</div>
+    <p><strong>反欺凌政策：</strong>对肢体、言语、社交及网络欺凌采取零容忍政策，相关事件将及时通知家长。</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="policy" data-keywords="访客 来访 探望 到访校园 家长访问">
+  <div class="qa-header"><span class="tag">政策条款</span><span class="question">家长什么时候可以到访校园？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p>家长仅可于以下日期到访校园：</p>
+    <ul>
+      <li><strong>抵达日</strong></li>
+      <li><strong>结营典礼日</strong></li>
+      <li><strong>离营日</strong></li>
+    </ul>
+    <p>其他时间来访须获得营长批准。</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="policy" data-keywords="照片 隐私 个人资料 PDPA 保护">
+  <div class="qa-header"><span class="tag">政策条款</span><span class="question">照片和隐私政策是怎样的？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li>学生个人照片仅通过<strong>安全的私人链接</strong>分享</li>
+      <li>所有个人资料依据马来西亚《2010年个人资料保护法》（PDPA 2010）进行管理与保护</li>
+    </ul>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="policy" data-keywords="责任范围 财物遗失 失窃 损坏 liability">
+  <div class="qa-header"><span class="tag">政策条款</span><span class="question">学校的责任范围是什么？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p>GEP 及马来西亚爱普森国际学校<strong>不承担</strong>：</p>
+    <ul>
+      <li>学生个人财物遗失、失窃或损坏的责任</li>
+      <li>校内基础护理以外所产生的医疗费用</li>
+    </ul>
+  </div></div>
+</div>
+
+<!-- ============ 闭营结营 ============ -->
+<div class="qa-item" data-cat="closing" data-keywords="结营典礼 闭营 才艺表演 颁奖 证书 午宴">
+  <div class="qa-header"><span class="tag">闭营结营</span><span class="question">结营典礼日的安排是什么？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <table>
+      <tr><th>时间</th><th>活动</th></tr>
+      <tr><td>11:00 - 12:30</td><td>BSS 才艺表演（欢迎家长参加）</td></tr>
+      <tr><td>12:30 - 14:00</td><td>欢送午宴（家长与学生共同参加）</td></tr>
+      <tr><td>14:00 - 16:00</td><td>家长会、校园参观及招生咨询</td></tr>
+      <tr><td>16:00 - 17:30</td><td>结营典礼及证书颁发</td></tr>
+      <tr><td>From 18:00</td><td>已提前申请的家长可接孩子离校</td></tr>
+      <tr><td>晚间</td><td>宿舍庆祝派对</td></tr>
+    </table>
+    <div class="note">参加结营典礼及午宴需提前报名（RSVP）。请填写：https://epsomschool.typeform.com/BSS26Closing</div>
+    <div class="note">建议学生留校参加最后一晚宿舍派对，这是夏令营的重要组成部分。</div>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="closing" data-keywords="才艺表演 表演 闭营 house 乐器 唱歌 跳舞">
+  <div class="qa-header"><span class="tag">闭营结营</span><span class="question">闭营日才艺表演怎么安排？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li>闭营当天各 house 共聚一堂，庆祝共同经历</li>
+      <li>表演形式：演奏乐器、唱歌、跳舞、讲笑话等</li>
+      <li>可自备小道具、服装或音乐</li>
+      <li>每个 house 的个人表演名额限 <strong>3 人</strong>，共 4 个 house（2 男生 + 2 女生）</li>
+      <li>个人表演名额通过邮件 hello@thegep.com 登记，<strong>先到先得</strong></li>
+      <li>未获个人名额的孩子仍可在排练时间于本 house 内部表演分享</li>
+      <li>参加完全自愿</li>
+    </ul>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="closing" data-keywords="离营 接孩子 离校 camp 1 camp 2">
+  <div class="qa-header"><span class="tag">闭营结营</span><span class="question">离营日是什么时候？可以提前接走孩子吗？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li>Camp 1 离营日：<strong>2026年7月30日（周四）上午</strong></li>
+      <li>Camp 2 离营日：<strong>2026年8月12日（周三）上午</strong></li>
+      <li>已提前申请的家长可在结营典礼日 18:00 后接孩子离校</li>
+      <li>如希望结营典礼后立即接孩子离校，请提前与营队沟通</li>
+      <li>护照、贵重物品及零用钱可在下午 2:30 后于离营柜台领取</li>
+    </ul>
+  </div></div>
+</div>
+
+<!-- ============ 联系方式 ============ -->
+<div class="qa-item" data-cat="contact" data-keywords="联系 电话 紧急 邮箱 邮件 地址 email">
+  <div class="qa-header"><span class="tag">联系方式</span><span class="question">紧急联系方式有哪些？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <table>
+      <tr><th>联系项目</th><th>详情</th></tr>
+      <tr><td>主要紧急联络电话</td><td><strong>+60 10 36 23 224</strong></td></tr>
+      <tr><td>备用紧急联络电话</td><td>+60 10 25 97 224</td></tr>
+      <tr><td>日间医疗</td><td>+60 16-224 5842（7:00am - 6:00pm）</td></tr>
+      <tr><td>夜间医疗</td><td>+60 16-224 0670（6:00pm - 7:00am）</td></tr>
+      <tr><td>一般咨询</td><td><a href="https://event.epsomcollege.edu.my/ecim_inquiry" target="_blank" style="color:#2c5282;text-decoration:underline;">点击进入家长沟通平台</a>（服务时间 9:00am - 9:00pm，24小时内回复）</td></tr>
+      <tr><td>电子邮箱</td><td>hello@thegep.com</td></tr>
+      <tr><td>校园地址</td><td>Persiaran Kolej, 71760 Bandar Baru Enstek, Negeri Sembilan</td></tr>
+    </table>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="contact" data-keywords="中文 韩语 日语 多语言 联系人 负责人">
+  <div class="qa-header"><span class="tag">联系方式</span><span class="question">有多语言联络支持吗？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <table>
+      <tr><th>语言</th><th>负责人</th></tr>
+      <tr><td>中文</td><td>Goh Yang Huan, Yeoh Sin Xi</td></tr>
+      <tr><td>韩语</td><td>Jenna Choi</td></tr>
+      <tr><td>日语</td><td>Rino Suzuki</td></tr>
+    </table>
+    <p>所有多语言咨询均可通过 hello@thegep.com 或学校咨询表单联系。</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="contact" data-keywords="时差 时间 马来西亚 时区 UTC">
+  <div class="qa-header"><span class="tag">联系方式</span><span class="question">马来西亚和国内有时差吗？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p>马来西亚采用 <strong>UTC+8</strong> 时区，与中国、香港、台湾无时差，与韩国/日本有 1 小时时差。请家长根据所在地提前确认当地时间。</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="contact" data-keywords="入学申请 招生 admissions 2026 2027 学年 测试">
+  <div class="qa-header"><span class="tag">联系方式</span><span class="question">参加夏令营可以顺便申请入学吗？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p>参加夏令营的学生可在营期内完成入学测试，为申请 2026-2027 学年入学提前准备。</p>
+    <ul>
+      <li>联系邮箱：admissions@epsomcollege.edu.my</li>
+      <li><strong>第一步：</strong>创建申请账户</li>
+      <li><strong>第二步：</strong>预约入学测试</li>
+      <li><strong>第三至四步：</strong>完成测试（CABT / 英文写作 / 面试），一周内获得录取结果</li>
+    </ul>
+  </div></div>
+</div>
+
+<!-- ============ 常见问题 ============ -->
+<div class="qa-item" data-cat="faq" data-keywords="工作人员 多少人 多少 教师 教练">
+  <div class="qa-header"><span class="tag">常见问题</span><span class="question">夏令营共有多少工作人员？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p>超过 <strong>120 名</strong>工作人员，包括教师、寄宿团队、体育教练、医疗团队、辅导员及后勤支持人员。</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="faq" data-keywords="夜间 巡查 值班 照顾 谁负责">
+  <div class="qa-header"><span class="tag">常见问题</span><span class="question">夜间由谁负责照顾学生？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p>每栋宿舍均有<strong>宿舍家长及宿管全天候值班</strong>，并定期进行夜间巡查。医疗团队亦保持 <strong>24 小时待命</strong>。</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="faq" data-keywords="校外参访 生病 不适 身体">
+  <div class="qa-header"><span class="tag">常见问题</span><span class="question">如果孩子在校外参访当天身体不适怎么办？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p>学生将留在校园内接受医疗团队照护，不会影响后续其他课程或活动安排。</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="faq" data-keywords="迟到 提前离营 迟入营 缺席 退款">
+  <div class="qa-header"><span class="tag">常见问题</span><span class="question">如果孩子迟到或提前离营怎么办？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p>请立即联系 hello@thegep.com。<strong>迟入营、缺席课程或提前离营均不予退款。</strong></p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="faq" data-keywords="中途离营 退营 想退 费用">
+  <div class="qa-header"><span class="tag">常见问题</span><span class="question">如果孩子中途想离营怎么办？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p>请及时联系学校。辅导团队将协助学生适应营队生活；如提前退营，<strong>相关费用不予退还</strong>。</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="faq" data-keywords="欢迎 特殊情况 安静空间 噪音 语言">
+  <div class="qa-header"><span class="tag">常见问题</span><span class="question">营地对有特殊需求的孩子有支持吗？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li>营地欢迎每一个孩子</li>
+      <li>团队可支持不同的语言</li>
+      <li>为偏好较少噪音和刺激的孩子提供<strong>安静的空间</strong></li>
+      <li>根据需要调整活动，让每位营员都能以适合自己的方式参与</li>
+      <li>如有特殊情况，请在开营第一天之前联系营队，以便充分准备</li>
+    </ul>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="faq" data-keywords="YPTA 接送 机场 专车">
+  <div class="qa-header"><span class="tag">常见问题</span><span class="question">YPTA 机场接送服务怎么预订？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p>YPTA 机场接送服务每程 RM 110，预订邮箱：hello@thegep.com</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="faq" data-keywords="医疗授权 OTC 非处方药 紧急医疗">
+  <div class="qa-header"><span class="tag">常见问题</span><span class="question">医疗授权的范围是什么？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <ul>
+      <li>家长须于入营前如实申报所有健康状况、过敏史及用药情况</li>
+      <li>如学校无法及时联系家长，GEP 有权为学生提供<strong>非处方药（OTC）</strong>或同意紧急医疗处理</li>
+      <li>校外医疗费用将从安全押金中扣除</li>
+    </ul>
+  </div></div>
+</div>
+
+  </div>
+</div>
+
+<!-- 营期动态 -->
+<div class="qa-item" data-cat="update" data-keywords="7月23日 第五天 营期总结 英语课程 体育 羽毛球 排球 篮球 团队游戏 CCA 才艺表演 排练 day 5 学校报告">
+  <div class="qa-header"><span class="tag">营期动态</span><span class="question">7月23日 · 营期第五天情况更新</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p style="margin:8px 0;font-weight:bold;color:#1a3a5c;">亲爱的家长们：</p>
+    <p style="margin:8px 0;">英式夏令营又一个精彩的一天，营员们在课堂内外都取得了很大的进步。</p>
+    <p style="margin:8px 0;">Junior 营员（9-12岁）上午通过生动的课堂活动提升英语技能，下午则投入到充满活力的体育和课外活动中。从羽毛球、排球到篮球和各种团队游戏，这些活动鼓励营员们保持活跃、结交新朋友，并在有趣且充满支持的环境中培养团队合作精神。</p>
+    <p style="margin:8px 0;">与此同时，Senior 营员（13岁以上）以体育和 CCA 活动开启新的一天，随后进行英语课程学习，通过互动协作的学习方式继续提升沟通能力。</p>
+    <p style="margin:8px 0;">夜幕降临，营员们再次齐聚进行才艺表演排练，以日益增长的自信和热情不断完善自己的表演。看到他们在准备展示活动的过程中互相鼓励、通力合作，令人十分欣慰。</p>
+    <p style="margin:8px 0;">又一天充实的学习、运动和创意活动之后，大家回到宿舍休息充电，为迎接又一个难忘的日子蓄满能量。期待明天与您分享更多精彩瞬间！</p>
+    <p style="margin:12px 0 4px 0;color:#6b7c93;font-size:14px;">—— 英式夏令营团队</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="update" data-keywords="7月22日 第四天 营期总结 吉隆坡 KLCC 皇家雪兰莪 锡器 电影之夜 外出游览 day 4 学校报告">
+  <div class="qa-header"><span class="tag">营期动态</span><span class="question">7月22日 · 营期第四天情况更新</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p style="margin:8px 0;font-weight:bold;color:#1a3a5c;">亲爱的家长们：</p>
+    <p style="margin:8px 0;">今天是激动人心的一天！营员们早上8:30出发，前往吉隆坡市中心观光。大家游览了 KLCC（吉隆坡城中城），还参观了皇家雪兰莪访客中心（Royal Selangor Visitor Centre），了解马来西亚著名的锡器制作工艺。途中大家享用了点心小吃，随时补充能量。</p>
+    <p style="margin:8px 0;">下午4:30，营员们兴致勃勃地返回校园，满载着一天探险的精彩故事。这是一次极好的节奏调剂，也为营员们提供了体验马来西亚文化与城市生活的绝佳机会。</p>
+    <p style="margin:8px 0;">晚餐和晚间宿舍登记后，营员们齐聚学校剧院，享受了一场轻松愉快的电影之夜。忙碌的一天探索之后，这是完美的放松方式，大家一起度过了愉快的夜晚，随后返回宿舍就寝。</p>
+    <p style="margin:12px 0 4px 0;color:#6b7c93;font-size:14px;">—— 英式夏令营团队</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="update" data-keywords="7月21日 第三天 营期总结 英语课程 CCA 课外活动 才艺表演 体育运动 排练 day 3 学校报告">
+  <div class="qa-header"><span class="tag">营期动态</span><span class="question">7月21日 · 营期第三天情况更新</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p style="margin:8px 0;font-weight:bold;color:#1a3a5c;">亲爱的家长们：</p>
+    <p style="margin:8px 0;">今天是英式夏令营又一个精彩的一天，营员们继续在学习和活动中收获成长与快乐。</p>
+    <p style="margin:8px 0;">Junior 营员（9-12岁）上午继续通过互动课堂提升英语技能，下午参加了体育训练和 CCA 课外活动。Senior 营员（13岁以上）则以体育和 CCA 活动开启新的一天，随后进行英语课程学习。</p>
+    <p style="margin:8px 0;">晚间，营员们再次聚在一起进行才艺表演排练，为即将到来的演出做准备。大家热情高涨，创意不断，团队配合也越发默契。</p>
+    <p style="margin:8px 0;">一天充实的活动结束后，营员们回到宿舍休息，为明天的精彩日程蓄满能量。期待与您分享更多美好瞬间！</p>
+    <p style="margin:12px 0 4px 0;color:#6b7c93;font-size:14px;">—— 英式夏令营团队</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="update" data-keywords="7月20日 第二天 营期总结 英语课程 CCA 课外活动 才艺表演 体育运动 排练 day 2 学校报告">
+  <div class="qa-header"><span class="tag">营期动态</span><span class="question">7月20日 · 营期第二天情况更新</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p style="margin:8px 0;font-weight:bold;color:#1a3a5c;">亲爱的家长们：</p>
+    <p style="margin:8px 0;">今天是英式夏令营又一个愉快而充实的一天，营员们在新友谊中不断增长自信。</p>
+    <p style="margin:8px 0;">上午，Junior 营员（9-12岁）通过生动的课堂活动提升英语技能，下午则参加了 CCA 课外活动和体育运动。与此同时，Senior 营员（13岁以上）以运动和 CCA 开始新的一天，随后再进行英语课程。</p>
+    <p style="margin:8px 0;">晚上，营员们齐聚一堂进行才艺表演排练，分组排演节目、展示创意。看到学生们互相鼓励、在每次排练中不断增强自信，令人十分欣慰。</p>
+    <p style="margin:8px 0;">又一天欢乐满满的时光过后，大家回到各自的宿舍休息，为明天的精彩活动养精蓄锐。期待很快与您分享更多精彩瞬间！</p>
+    <p style="margin:12px 0 4px 0;color:#6b7c93;font-size:14px;">—— 英式夏令营团队</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="update" data-keywords="7月19日 第一天 营期总结 英语课程 CCA 课外活动 才艺表演 体育运动 day 1 学校报告">
+  <div class="qa-header"><span class="tag">营期动态</span><span class="question">7月19日 · 营期第一天情况更新</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p style="margin:8px 0;font-weight:bold;color:#1a3a5c;">亲爱的家长们：</p>
+    <p style="margin:8px 0;">今天是营期第一个完整的活动日，我们很高兴地告诉大家，孩子们以极大的热情融入了营地生活！</p>
+    <p style="margin:8px 0;">Junior 营员（9-12岁）以英语课程开始新的一天，而 Senior 营员（13-17岁）则先参加课外活动（CCA）。一整天里，营员们体验了英语学术课、英语实践课和 CCA 课外活动的精彩组合，在课堂之外获得了学习、交流和建立自信的机会。</p>
+    <p style="margin:8px 0;">随后是更多课程、体育运动和活动环节，大家共进晚餐。晚间活动丰富多彩，随后进行了第一次才艺表演排练。</p>
+    <p style="margin:8px 0;">我们很高兴看到大家如此顺利地融入营地生活的节奏。友谊正在萌芽，自信不断增长，校园里洋溢着积极向上的活力，令人欣喜。期待与您分享更多夏令营精彩时刻！</p>
+    <p style="margin:12px 0 4px 0;color:#6b7c93;font-size:14px;">—— 英式夏令营团队</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="update" data-keywords="抵达 入营 第一天 抵达日 安排 欢迎晚餐 注册 说明会 舍监 熄灯 arrival day 1 7月18日 学校报告">
+  <div class="qa-header"><span class="tag">营期动态</span><span class="question">7月18日 · 抵达日情况更新</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p style="margin:8px 0;font-weight:bold;color:#1a3a5c;">亲爱的家长们：</p>
+    <p style="margin:8px 0;">大家好！</p>
+    <p style="margin:8px 0;">虽然还有部分营员仍在途中，但我们很高兴地告诉大家，已抵达的营员们已安全入住校园。下午2点至5点期间，我们的团队迎接了每一位营员，协助搬运行李、办理入住登记，并进行了初次破冰介绍。</p>
+    <p style="margin:8px 0;">下午5:30的欢迎晚餐将气氛推向高潮，随后在7:30进行了注册登记和入营说明会。营员们见到了各自的舍监老师，了解了宿舍规则，并对接下来两周的活动有了初步了解。</p>
+    <p style="margin:8px 0;">这是一个美好的第一个夜晚，到处都是笑脸（虽然略显疲惫！）。熄灯时间准时进行，我们都期待着明天精彩的第一整天活动。</p>
+    <div style="background:#f0f4f8;padding:12px 16px;border-radius:8px;margin:12px 0;border-left:4px solid #1a3a5c;">
+      <p style="margin:4px 0;font-weight:bold;color:#1a3a5c;">安全、看护与安心</p>
+      <p style="margin:4px 0;">我们的团队全天候驻校，提供医疗服务、规律作息和全天候监管。我们将定期上传照片，让您了解孩子的营期生活。</p>
+      <p style="margin:8px 0 4px 0;font-weight:bold;color:#1a3a5c;">一如既往：</p>
+      <p style="margin:4px 0;">没有消息就是好消息。如果没有收到我们的通知，请放心一切运转顺利。如有任何紧急事项，我们的团队会主动联系您。</p>
+    </div>
+    <p style="margin:12px 0 4px 0;color:#6b7c93;font-size:14px;">—— 英式夏令营团队</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="photo" data-keywords="7月23日 第五天 照片 相册 google photos icloud 图片 album 体育 羽毛球 排球 篮球 才艺表演 营期第五天">
+  <div class="qa-header"><span class="tag">营期照片</span><span class="question">📅 7月23日 · 营期第五天照片</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p style="margin:6px 0;"><strong style="color:#1a3a5c;">Google 相册：</strong></p>
+    <p style="margin:4px 0;"><a href="https://photos.google.com/share/AF1QipP1xkhgLGxLuBe0VoNmP08pPwU1m8WDGQZ3CzJaqByTeJVJMtnruvWIiyoFKqgr7A?key=VGtGNTVWbHJKWW5QTHI2cF9WX005dHBNelBhQXln" target="_blank" style="color:#2c5282;text-decoration:underline;">点击查看 Google Photos 相册</a></p>
+    <p style="margin:6px 0;"><strong style="color:#1a3a5c;">iCloud 相册：</strong></p>
+    <p style="margin:4px 0;"><a href="https://www.icloud.com/sharedalbum/zh-cn/#B1mGeA5r42EePfY" target="_blank" style="color:#2c5282;text-decoration:underline;">点击查看 iCloud 相册</a></p>
+    <p style="margin:8px 0;font-size:13px;color:#856404;">💡 如果 Google 相册无法访问，请使用 iCloud 链接。</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="photo" data-keywords="7月22日 第四天 照片 相册 google photos icloud 图片 album 吉隆坡 KLCC 雪兰莪 电影之夜 营期第四天">
+  <div class="qa-header"><span class="tag">营期照片</span><span class="question">📅 7月22日 · 营期第四天照片</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p style="margin:6px 0;"><strong style="color:#1a3a5c;">Google 相册：</strong></p>
+    <p style="margin:4px 0;"><a href="https://photos.google.com/share/AF1QipP6j1BKp0FS4fX9rVWAYGKGJy5WvnLd0C3B_0dZDsDYmrev_ArssyP-NYb8-g2I-w?key=czBKRHE2bklTTXpYWk4xR1JCZzNHVG1rcXBiWTVn" target="_blank" style="color:#2c5282;text-decoration:underline;">点击查看 Google Photos 相册</a></p>
+    <p style="margin:6px 0;"><strong style="color:#1a3a5c;">iCloud 相册：</strong></p>
+    <p style="margin:4px 0;"><a href="https://www.icloud.com/sharedalbum/zh-cn/#B1mJOFSVF1YpF9w" target="_blank" style="color:#2c5282;text-decoration:underline;">点击查看 iCloud 相册</a></p>
+    <p style="margin:8px 0;font-size:13px;color:#856404;">💡 如果 Google 相册无法访问，请使用 iCloud 链接。</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="photo" data-keywords="7月21日 第三天 照片 相册 google photos icloud 图片 album 营期第三天">
+  <div class="qa-header"><span class="tag">营期照片</span><span class="question">📅 7月21日 · 营期第三天照片</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p style="margin:6px 0;"><strong style="color:#1a3a5c;">Google 相册：</strong></p>
+    <p style="margin:4px 0;"><a href="https://photos.google.com/share/AF1QipMVZG1b0Ef0eOCa-FL6nhEfe48GEgAKwWtnIrMA8A8iRtqH9quwpZPPNDwNVdwBlA?key=MmhfX1kwVnlqNi1nYUlOZFlVRG5mS3F6dllDUERB" target="_blank" style="color:#2c5282;text-decoration:underline;">点击查看 Google Photos 相册</a></p>
+    <p style="margin:6px 0;"><strong style="color:#1a3a5c;">iCloud 相册：</strong></p>
+    <p style="margin:4px 0;"><a href="https://www.icloud.com/sharedalbum/zh-cn/#B1mGFqhgJ1CM5FV" target="_blank" style="color:#2c5282;text-decoration:underline;">点击查看 iCloud 相册</a></p>
+    <p style="margin:8px 0;font-size:13px;color:#856404;">💡 如果 Google 相册无法访问，请使用 iCloud 链接。</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="photo" data-keywords="7月20日 第二天 照片 相册 google photos icloud 图片 album 营期第二天">
+  <div class="qa-header"><span class="tag">营期照片</span><span class="question">📅 7月20日 · 营期第二天照片</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p style="margin:6px 0;"><strong style="color:#1a3a5c;">Google 相册：</strong></p>
+    <p style="margin:4px 0;"><a href="https://photos.app.goo.gl/dWsYBTX18nJE3RAGA" target="_blank" style="color:#2c5282;text-decoration:underline;">点击查看 Google Photos 相册</a></p>
+    <p style="margin:6px 0;"><strong style="color:#1a3a5c;">iCloud 相册：</strong></p>
+    <p style="margin:4px 0;"><a href="https://www.icloud.com/sharedalbum/zh-cn/#B1m5KMDhOiPJ8jb" target="_blank" style="color:#2c5282;text-decoration:underline;">点击查看 iCloud 相册</a></p>
+    <p style="margin:8px 0;font-size:13px;color:#856404;">💡 如果 Google 相册无法访问，请使用 iCloud 链接。</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="photo" data-keywords="7月19日 第一天 照片 相册 google photos icloud 图片 album 营期第一天">
+  <div class="qa-header"><span class="tag">营期照片</span><span class="question">📅 7月19日 · 营期第一天照片</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p style="margin:6px 0;"><strong style="color:#1a3a5c;">Google 相册：</strong></p>
+    <p style="margin:4px 0;"><a href="https://photos.app.goo.gl/Ezv42Hj3uXtM3eGv6" target="_blank" style="color:#2c5282;text-decoration:underline;">点击查看 Google Photos 相册</a></p>
+    <p style="margin:6px 0;"><strong style="color:#1a3a5c;">iCloud 相册：</strong></p>
+    <p style="margin:4px 0;"><a href="https://www.icloud.com/sharedalbum/zh-cn/#B1mJPrgBG1v042d" target="_blank" style="color:#2c5282;text-decoration:underline;">点击查看 iCloud 相册</a></p>
+    <p style="margin:8px 0;font-size:13px;color:#856404;">💡 如果 Google 相册无法访问，请使用 iCloud 链接。</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="photo" data-keywords="7月18日 抵达日 照片 相册 google photos icloud 图片 album">
+  <div class="qa-header"><span class="tag">营期照片</span><span class="question">📅 7月18日 · 抵达日照片</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p style="margin:6px 0;"><strong style="color:#1a3a5c;">Google 相册：</strong></p>
+    <p style="margin:4px 0;"><a href="https://photos.google.com/share/AF1QipOlE8oQFztoSbFIlByMakNp5MJ298MQycKWylyI-CPHf36e1vumt3l4993Xw7H7tA?pli=1&key=Ym5UcnZ0SHU4VnlCbWFkdTdNcTltSkttUS1NWVRn" target="_blank" style="color:#2c5282;text-decoration:underline;">点击查看 Google Photos 相册</a></p>
+    <p style="margin:6px 0;"><strong style="color:#1a3a5c;">iCloud 相册：</strong></p>
+    <p style="margin:4px 0;"><a href="https://www.icloud.com/sharedalbum/zh-cn/#B1m5ZhN2v2cAUHR" target="_blank" style="color:#2c5282;text-decoration:underline;">点击查看 iCloud 相册</a></p>
+    <p style="margin:8px 0;font-size:13px;color:#856404;">💡 如果 Google 相册无法访问，请使用 iCloud 链接。</p>
+  </div></div>
+</div>
+
+<div class="qa-item" data-cat="update" data-keywords="反馈 联系 沟通平台 家长 portal 回复 问题 一般咨询">
+  <div class="qa-header"><span class="tag">营期动态</span><span class="question">家长反馈和沟通渠道是什么？</span><span class="arrow">&#9654;</span></div>
+  <div class="qa-body"><div class="qa-body-inner">
+    <p style="margin:8px 0;">营队提供<strong>专属家长沟通平台</strong>：</p>
+    <p style="margin:8px 0;"><a href="https://event.epsomcollege.edu.my/ecim_inquiry" target="_blank" style="color:#2c5282;text-decoration:underline;font-weight:bold;">点击进入家长沟通平台</a></p>
+    <ul style="margin:8px 0;padding-left:20px;">
+      <li>服务时间：9:00am - 9:00pm</li>
+      <li>回复时效：24小时内回复</li>
+    </ul>
+    <div style="background:#f0f4f8;padding:10px 16px;border-radius:8px;margin:12px 0;font-size:14px;color:#6b7c93;">
+      该平台适用于非紧急事项的咨询和反馈。如有紧急情况，请直接拨打营队紧急联系电话（见「联系方式」分类）。
+    </div>
+  </div></div>
+</div>
+
+<div class="footer">
+  <img src="logo.png" alt="DAMA TRIP 大马游学文旅" class="footer-logo">
+  <div class="footer-company">Camp APAC Limited 亞太研學營地有限公司</div>
+  <div class="footer-company-sub">Shenzhen Damatrip Technology Co., Ltd. 深圳市大馬游學文旅科技有限公司</div>
+  <div class="footer-disclaimer">
+    BSS 2026 英式夏令营家长知识库 · 基于《开营前准备包》和《家长手册（必读）》整理<br>
+    数据仅供参考，如有出入以官方文件为准 · 联系邮箱：hello@thegep.com
+  </div>
+</div>
+
+<script>
+const searchInput = document.getElementById('search');
+const qaItems = document.querySelectorAll('.qa-item');
+const resultCount = document.getElementById('result-count');
+const categoryButtons = document.querySelectorAll('.category-nav button');
+let currentCategory = 'photo';
+
+function filterItems() {
+  const query = searchInput.value.trim().toLowerCase();
+  let visibleCount = 0;
+
+  qaItems.forEach(item => {
+    const cat = item.dataset.cat;
+    const keywords = (item.dataset.keywords || '').toLowerCase();
+    const text = item.textContent.toLowerCase();
+    const categoryMatch = currentCategory === 'all' || cat === currentCategory;
+
+    let searchMatch = true;
+    if (query) {
+      searchMatch = text.includes(query) || keywords.includes(query);
+    }
+
+    if (categoryMatch && searchMatch) {
+      item.classList.remove('hidden');
+      visibleCount++;
+    } else {
+      item.classList.add('hidden');
+      item.classList.remove('open');
+    }
+  });
+
+  if (query || currentCategory !== 'all') {
+    resultCount.textContent = `找到 ${visibleCount} 条相关信息`;
+  } else {
+    resultCount.textContent = `共 ${visibleCount} 条知识点`;
+  }
+}
+
+searchInput.addEventListener('input', filterItems);
+
+categoryButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    categoryButtons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCategory = btn.dataset.cat;
+    filterItems();
+  });
+});
+
+qaItems.forEach(item => {
+  const header = item.querySelector('.qa-header');
+  header.addEventListener('click', () => {
+    item.classList.toggle('open');
+  });
+});
+
+// initial count
+filterItems();
+
+// auto-expand first item
+if (qaItems.length > 0) qaItems[0].classList.add('open');
+</script>
+
+</body>
+</html>
